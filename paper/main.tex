@@ -133,9 +133,11 @@ a linear program in the transformed amounts has few positive entries, and Brouwe
 transforms are consistent with such a vertex.
 
 \subsection*{Related work}
-Bliznets, Bismuth and Segal-Halevi~\cite{BBS} study fair division in which a bounded number of objects may be
+Bismuth, Bliznets and Segal-Halevi~\cite{BBS} study fair division in which a bounded number of objects may be
 shared. They prove that every instance with $n$ agents admits a $k$-consensus partition with at most $n(k-1)$
-sharings, and that this bound is tight even for the number of shared objects~\cite[Theorem~4]{BBS}. They also
+sharings, and that this bound is tight even for the number of shared objects~\cite[Theorem~4]{BBS}. An object
+divided among $h$ parts counts as $h-1$ sharings~\cite[Section~1]{BBS}, so their number of sharings is our $c(x)$
+and their number of shared objects is our $s(x)$. They also
 study generic instances, and for consensus allocations they have neither a generically polynomial-time algorithm
 nor a generic hardness result. For equal ratios and $m\ge n$, Theorem~\ref{thm:generic} shows that for generic
 values a $k$-consensus partition with $s$ sharings exists if and only if $s\ge n(k-1)$.
@@ -362,7 +364,7 @@ goes entirely to bundle $s$ exactly when $\lambda_t=-\alpha_t/U$ for all $t\ne s
 $\lambda_s=(1-\alpha_s)/U$; this is admissible if and only if $(1-\alpha_s)/U\le\alpha_s/V$, that is, $\alpha_s\ge V/(U+V)$.
 Likewise $j^-$ can go whole to bundle $s$ if and only if $\alpha_s\ge U/(U+V)$. Both cannot be whole at once: for $k\ge3$
 some bundle $t$ would need $\lambda_t$ at both of its distinct bounds, and for $k=2$ this would require
-$\alpha_t=V/(U+V)$ for a fixed $t$, an event of probability zero since $U/V$ has no atoms. Hence at most one
+$\alpha_t=V/(U+V)$ for a fixed $t$, an event of probability zero, since $\alpha_tU=(1-\alpha_t)V$ is a nontrivial polynomial condition on the entries of $A$, as above. Hence at most one
 item is uncut, and the minimum number of cut items is $n$ exactly when $\alpha_s\ge V/(U+V)$ or $\alpha_s\ge U/(U+V)$
 for some $s$, which is the stated condition.
 \end{proof}
@@ -401,7 +403,7 @@ whole items with errors $E_t$, $\sum_tE_t=0$, $\|E_t\|_\infty\le R$.
 
 \emph{Small items.} Let $B$ be the $n\times n$ matrix whose column $i$ is the sum of the $L$ small columns in
 $(\delta/2)C_i$. The matrix $(2/(L\delta))B$ has its $i$th column in $C_i$, since it is an average of points of the
-convex set $C_i$, so $\|(2/(L\delta))B-I\|_\infty<1/4$ and $\|B^{-1}\|_\infty\le(4/3)(2/(L\delta))<4/(L\delta)$.
+convex set $C_i$, so $\|(2/(L\delta))B-I\|_\infty\le1/4$ and $\|B^{-1}\|_\infty\le(4/3)(2/(L\delta))<4/(L\delta)$.
 Give each small item of type $i$ the fraction $\alpha_t+(B^{-1}E_t)_i$ in bundle $t$. These fractions are positive,
 since $|(B^{-1}E_t)_i|<4R/(L\delta)<a/2$, and they sum to one over $t$. Bundle $t$ receives
 $\alpha_t\sum_{\text{small}}a_j+E_t$ from the small items. Now apply Lemma~\ref{lem:round} to the small items with
@@ -680,7 +682,7 @@ $W_S$, and the number of generators; there $b_j\in S_j$ is a chosen bundle \\
 \bibitem{GHIMS} P.~W.~Goldberg, A.~Hollender, A.~Igarashi, P.~Manurangsi and W.~Suksompong, \emph{Consensus halving
 for sets of items}, Math. Oper. Res. \textbf{47} (2022), no.~4, 3357--3379,
 \url{https://doi.org/10.1287/moor.2021.1249}; preprint \arxiv{2007.06754}.
-\bibitem{BBS} I.~Bliznets, S.~Bismuth and E.~Segal-Halevi, \emph{Fair division with bounded sharing: binary and
+\bibitem{BBS} S.~Bismuth, I.~Bliznets and E.~Segal-Halevi, \emph{Fair division with bounded sharing: binary and
 non-degenerate valuations}, preprint, version~3 (2025), \arxiv{1912.00459v3}.
 \bibitem{FRG} A.~Filos-Ratsikas and P.~W.~Goldberg, \emph{Consensus halving is PPA-complete}, preprint (2017),
 \arxiv{1711.04503}.

@@ -5,7 +5,7 @@
   (Section 7), Definition 5 (consensus k-splitting with ratios), the symmetric-threshold PPAD-hard instances of
   Theorem 4 used in the reduction of Section 3, the algorithm of Theorems 1 and 8, the lower bound of Theorem 10
   (the case k = 2 of Theorem 4.1), Theorem 11 (one agent), and the equal-division remark for nonlinear utilities.
-- I. Bliznets, S. Bismuth and E. Segal-Halevi, Fair division with bounded sharing: binary and non-degenerate
+- S. Bismuth, I. Bliznets and E. Segal-Halevi, Fair division with bounded sharing: binary and non-degenerate
   valuations, arXiv:1912.00459v3: Theorem 4, the worst-case bound n(k-1) on sharings for consensus, tight for shared
   objects.
 - A. Hollender, P. Manurangsi, R. Meka and W. Suksompong, Discrepancy beyond additive functions with applications to
