@@ -2,6 +2,8 @@
 
 Yitzchak Shmalo, December 2026.
 
+Zenodo: https://doi.org/10.5281/zenodo.24793474
+
 Goldberg, Hollender, Igarashi, Manurangsi and Suksompong (Consensus halving for sets of items, Math. Oper. Res. 47
 (2022), 3357-3379) studied consensus halving and consensus k-splitting for a set of divisible items and asked several
 questions in their concluding section. The paper answers three of them and gives partial answers to the fourth.

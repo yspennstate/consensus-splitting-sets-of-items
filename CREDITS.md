@@ -6,7 +6,8 @@
   Theorem 4 used in the reduction of Section 3, the algorithm of Theorems 1 and 8, the lower bound of Theorem 10
   (the case k = 2 of Theorem 4.1), Theorem 11 (one agent), and the equal-division remark for nonlinear utilities.
 - S. Bismuth, I. Bliznets and E. Segal-Halevi, Fair division with bounded sharing: binary and non-degenerate
-  valuations, arXiv:1912.00459v3: Theorem 4, the worst-case bound n(k-1) on sharings for consensus, tight for shared
+  valuations, arXiv:1912.00459v3 (conference version: Algorithmic Game Theory, SAGT 2024, Lecture Notes in Comput.
+  Sci., Springer, 2024, 89-107, doi:10.1007/978-3-031-71033-9_6): Theorem 4, the worst-case bound n(k-1) on sharings for consensus, tight for shared
   objects.
 - A. Hollender, P. Manurangsi, R. Meka and W. Suksompong, Discrepancy beyond additive functions with applications to
   fair division, arXiv:2509.09252v2: Theorem 5 (Simmons and Su; Filos-Ratsikas, Hollender, Sotiraki and Zampetakis),
