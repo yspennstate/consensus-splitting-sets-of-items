@@ -12,6 +12,7 @@
   fair division, arXiv:2509.09252v2: Theorem 5 (Simmons and Su; Filos-Ratsikas, Hollender, Sotiraki and Zampetakis),
   consensus 1/k-division of a line with at most n(k-1) cuts for prime k and non-additive continuous utilities, used
   in Remark 5.5.
-- Related work cited in the introduction: Filos-Ratsikas and Goldberg (arXiv:1711.04503), Goldberg and Li
-  (arXiv:2202.06949), Sandomirskiy and Segal-Halevi (arXiv:1908.01669), Dupre la Tour and Fujii (arXiv:2509.16802),
+- Related work cited in the introduction: Filos-Ratsikas and Goldberg (STOC 2018, doi:10.1145/3188745.3188880;
+  arXiv:1711.04503), Goldberg and Li (arXiv:2202.06949), Sandomirskiy and Segal-Halevi (Oper. Res. 70 (2022),
+  doi:10.1287/opre.2022.2279; arXiv:1908.01669), Dupre la Tour and Fujii (arXiv:2509.16802),
   Dupre la Tour and Igarashi (arXiv:2608.04340).
