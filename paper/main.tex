@@ -1,0 +1,672 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Uni}{\mathrm{Unif}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[Consensus splitting of sets of items]{Four questions on consensus splitting of sets of items}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\hypersetup{pdftitle={Four questions on consensus splitting of sets of items},pdfauthor={Yitzchak Shmalo}}
+\subjclass[2020]{91B32, 68Q17, 90C05, 60C05}
+\keywords{consensus halving, consensus splitting, fair division, divisible items, PPAD, random instances, number of cuts}
+
+\begin{abstract}
+Goldberg, Hollender, Igarashi, Manurangsi and Suksompong studied consensus halving and consensus $k$-splitting for
+a set of divisible items without a linear order and asked several questions. We answer three of them and give partial answers to the fourth. Approximate
+consensus halving with at most $n$ cut items is PPAD-hard already for utilities that are sums of terms $s\min(x,b)$
+with $b\in\{1/3,2/3,1\}$, which are separable, piecewise linear and concave. For $n$ agents with independent
+uniform linear values, with probability tending to one as the number of items grows there is a consensus $k$-splitting
+that cuts exactly $n$ items, as they conjectured; and for any fixed numbers of agents, items and bundles and atomless independent values, the
+minimum number of cuts is almost surely $(k-1)\min(n,m)$. For nonlinear utilities we give exact splittings with
+at most the same number of cuts when all agents apply a common transform to each item, including constant elasticity of substitution (CES)
+utilities with a common exponent, and the sharp worst-case error of normalized shares in general.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A set $M=[m]$ of divisible items is to be split among $k$ bundles. A splitting is a matrix $x=(x_{jt})$ with
+$x_{jt}\ge0$ and $\sum_{t=1}^k x_{jt}=1$ for each item $j$; the row $x_{j\cdot}$ says how item $j$ is divided. There
+are $n$ agents. When agent $i$ has linear utilities with nonnegative values $a_{ij}$, its value for bundle $t$ is
+$\sum_j a_{ij}x_{jt}$. Let $\alpha_1,\dots,\alpha_k>0$ with $\sum_t\alpha_t=1$. Goldberg, Hollender, Igarashi,
+Manurangsi and Suksompong~\cite[Definition~5]{GHIMS} call a splitting a \emph{consensus $k$-splitting with ratios
+$\alpha$} if $u_i(M_1)/\alpha_1=\dots=u_i(M_k)/\alpha_k$ for every agent $i$, where $u_i(M_t)$ is the utility of
+agent $i$ for bundle $t$. For linear utilities this says that each agent values bundle $t$ at exactly $\alpha_t$
+times its value for all of $M$. The case $k=2$, $\alpha=(1/2,1/2)$ is consensus halving.
+
+There are two natural ways to count the cost of a splitting. If item $j$ has $h_j$ positive entries in its row,
+it can be divided by $h_j-1$ cuts, so we call
+\[
+c(x)=\sum_{j}(h_j-1)
+\]
+the number of \emph{cuts} of $x$, and we call $s(x)=|\{j:h_j\ge2\}|$ the number of \emph{cut items}. Thus
+$s(x)\le c(x)\le(k-1)s(x)$, and the two agree when $k=2$. Goldberg et al.\ point out the difference in their
+Section~5.
+
+In their concluding section~\cite[Section~7]{GHIMS} they ask, among other questions:
+\begin{enumerate}
+\item[(Q1)] whether the concavity of separable piecewise-linear concave (SPLC) utilities allows their positive
+results to be extended, or whether the problem is also PPAD-hard (PPAD is the class of search problems
+reducible to finding the end of a directed line);
+\item[(Q2)] what is the best approximation to a consensus $k$-splitting that can be provided for nonlinear
+utilities;
+\item[(Q3)] whether their Theorem~11, which says that for one agent with independent uniform values there is with
+high probability a consensus $k$-splitting that cuts only one item, generalizes to $n$ agents with at most $n$
+cuts (they conjecture that it does);
+\item[(Q4)] for fixed $n$, $m$, $k$ and $\alpha$, what is the likely minimum number of cuts in a consensus
+$k$-splitting.
+\end{enumerate}
+The proof of their Theorem~11 produces a splitting in which a single item is cut, possibly into $k$ pieces, so
+(Q3) is a statement about cut items. We answer (Q1), (Q3) and (Q4), and give partial answers to (Q2): exact splittings for one class of nonlinear
+utilities, and the sharp worst-case error for one natural measure of approximation.
+
+\subsection*{Results}
+For (Q1), Theorem~\ref{thm:splc} shows that there is an absolute $\delta>0$ such that finding a
+$\delta$-approximate consensus halving with at most $n$ cut items for $n$ agents is PPAD-hard even if every agent's
+utility is $\sum_j s_{ij}\min(x_j,b_{ij})$ with $s_{ij}\ge0$ and $b_{ij}\in\{1/3,2/3,1\}$. The reduction is from
+the symmetric-threshold instances of~\cite[Theorem~4]{GHIMS}. A threshold term is a difference of two concave
+terms, and a private item for each source agent keeps the cut budget exact.
+
+For (Q4), Theorem~\ref{thm:generic} shows that outside the zero set of a nonzero polynomial in the values, every
+consensus $k$-splitting uses at least $r(k-1)$ cuts and cuts at least $r$ items, where $r=\min(n,m)$, and every
+vertex of the polytope of consensus $k$-splittings uses exactly $r(k-1)$ cuts. So for independent atomless values
+the minimum number of cuts is $r(k-1)$ almost surely, for every finite $n,m,k$. For $k=2$ this is the lower bound
+of~\cite[Theorem~10]{GHIMS} together with their algorithm~\cite[Theorems~1 and~8]{GHIMS}. The minimum number of cut
+items is not constant in general. For $m\le n+1$, Proposition~\ref{prop:finite} gives its exact law in terms of a
+null vector of the value matrix.
+
+For (Q3), Theorem~\ref{thm:random} shows that for every fixed $n$, $k$ and $\alpha$, with probability tending to
+one as $m\to\infty$ there is a consensus $k$-splitting that cuts exactly $n$ items, each among all $k$ bundles,
+and that it can be found in polynomial time. By Theorem~\ref{thm:generic} no consensus $k$-splitting cuts fewer
+than $n$ items or makes fewer than $n(k-1)$ cuts when $m\ge n$. So the conjecture holds in the cut-item sense of
+their Theorem~11, and for $k=2$ also in the sense of cuts.
+
+For (Q2), Theorem~\ref{thm:common} shows that if each item $j$ carries a continuous nondecreasing transform
+$\varphi_j$ shared by all agents and agent $i$ values a bundle at $\sum_j a_{ij}\varphi_j(x_{jt})$, then exact
+consensus splittings with at most $(k-1)q$ cuts exist for all target ratios, where $q$ is the rank of the
+value matrix. This covers CES (constant
+elasticity of substitution) utilities with a common exponent. For equal ratios an exact consensus
+$1/k$-division exists for any utilities, by dividing every item into $k$ equal parts~\cite[Section~7]{GHIMS},
+and for prime $k$ one with at most $(k-1)n$ cuts exists (see~\cite[Section~7]{GHIMS}). The latter follows by
+placing the items consecutively on a line and applying the consensus $1/k$-division theorem for a line, which
+Hollender, Manurangsi, Meka and Suksompong state as~\cite[Theorem~5]{HMMS} and attribute to Simmons and Su for
+$k=2$ and to Filos-Ratsikas, Hollender, Sotiraki and Zampetakis for prime $k>2$. Theorem~\ref{thm:common}
+concerns unequal ratios, where exact splittings need not exist for nonlinear utilities~\cite[Section~7]{GHIMS}. For general continuous monotone utilities and no cut budget,
+Theorem~\ref{thm:normalized} gives the sharp worst-case error, measured in normalized shares, as
+$D(\alpha)=\min_{\emptyset\ne S\subseteq[k]}\|\alpha-\Uni(S)\|_\infty$, where $\Uni(S)$ is the uniform
+distribution on $S$. The upper bound is the equal-division argument of~\cite[Section~7]{GHIMS} applied to
+the best set of bundles, and $D(\alpha)=0$ for equal ratios. Finally, Proposition~\ref{prop:noconc}
+shows that for CES utilities with a common exponent $\rho\neq1$ the minimum number of cuts takes different values
+on two open sets of weight matrices, so in contrast with Theorem~\ref{thm:generic} it is not almost surely
+constant.
+
+\subsection*{Ideas of the proofs}
+The hardness result rewrites each threshold term as the difference of two capped-linear terms and gives the two
+halves to two new agents; one private item per pair absorbs the difference, so the cut budget is not wasted. The
+cut counts for generic values come from a dimension count: a splitting whose bundles share items in a given
+pattern exists only if a fixed vector lies in a fixed subspace, and unless the pattern has $(k-1)\min(n,m)$ free
+directions this is a polynomial condition on the values. The random construction splits almost all items whole
+by rounding a vertex, corrects the rounding error with many small items, rounds again, and corrects the much
+smaller second error with $n$ anchor items close to the unit vectors. For a common transform per item, a vertex of
+a linear program in the transformed amounts has few positive entries, and Brouwer's theorem finds amounts whose
+transforms are consistent with such a vertex.
+
+\subsection*{Related work}
+Bliznets, Bismuth and Segal-Halevi~\cite{BBS} study fair division in which a bounded number of objects may be
+shared. They prove that every instance with $n$ agents admits a $k$-consensus partition with at most $n(k-1)$
+sharings, and that this bound is tight even for the number of shared objects~\cite[Theorem~4]{BBS}. They also
+study generic instances, and for consensus allocations they have neither a generically polynomial-time algorithm
+nor a generic hardness result. For equal ratios and $m\ge n$, Theorem~\ref{thm:generic} shows that for generic
+values a $k$-consensus partition with $s$ sharings exists if and only if $s\ge n(k-1)$.
+
+Filos-Ratsikas and Goldberg~\cite{FRG} proved that consensus halving on a line is PPA-complete, and Goldberg and
+Li~\cite{GL} study consensus division of a segment in an arbitrary ratio. Sandomirskiy and Segal-Halevi~\cite{SSH}
+show that for generic instances a fair and fractionally Pareto-optimal division with the fewest shared objects
+can be found in polynomial time when the number of agents is fixed. For valuations that need not be additive, Hollender, Manurangsi, Meka and
+Suksompong~\cite{HMMS} and Dupr\'e la Tour and Fujii~\cite{DLTF} prove discrepancy bounds and use them to show
+that a consensus halving of indivisible items exists up to a small number of items. Dupr\'e la Tour and Igarashi~\cite{DLTI}
+transfer continuous consensus and envy-freeness results to indivisible items arranged on a path.
+
+\section{The vertex bound}
+
+We use the standard bound for vertices, in the form of~\cite[Theorem~8]{GHIMS} and~\cite[Theorem~4]{BBS}. Write
+$a_j\in\R^n_{\ge0}$ for the column of values of item $j$.
+
+\begin{lemma}\label{lem:vertex}
+Let $J$ be a finite set of items and let $T_1,\dots,T_k\in\R^n$ with $\sum_tT_t=\sum_{j\in J}a_j$. If the polytope
+\[
+P=\Bigl\{x\in\R^{J\times[k]}_{\ge0}:\ \sum_t x_{jt}=1\ (j\in J),\ \ \sum_{j\in J}a_jx_{jt}=T_t\ (t\in[k])\Bigr\}
+\]
+is nonempty, then each vertex of $P$ has at most $|J|+(k-1)q$ positive entries, where $q$ is the rank of
+$(a_j)_{j\in J}$. In particular a vertex cuts at most $(k-1)q$ items.
+\end{lemma}
+
+\begin{proof}
+The bundle equation for $t=k$ follows from the others and the item equations. The remaining equations have rank at
+most $|J|+(k-1)q$, and the columns of the equality matrix belonging to the positive entries of a vertex are
+independent.
+\end{proof}
+
+Rounding a vertex gives a splitting with whole items and controlled error.
+
+\begin{lemma}\label{lem:round}
+In Lemma~\ref{lem:vertex}, suppose $\|a_j\|_\infty\le\beta$ for all $j\in J$. Then there is a splitting $y$ of $J$
+in which every item goes entirely to one bundle and the errors $E_t=T_t-\sum_ja_jy_{jt}$ satisfy $\sum_tE_t=0$ and
+$\|E_t\|_\infty\le(k-1)q\beta$.
+\end{lemma}
+
+\begin{proof}
+Take a vertex $x$ and give each cut item entirely to one bundle in which it has a positive entry. At most
+$(k-1)q$ items move, and each changes $\sum_ja_jx_{jt}$ by a vector of sup norm at most $\beta$. The sum of the
+errors is zero since both splittings use every item exactly once.
+\end{proof}
+
+\section{Hardness for capped-linear concave utilities}\label{sec:splc}
+
+For consensus halving we describe a splitting by the vector $x\in[0,1]^m$ of fractions placed in the first
+bundle. An agent's utility $V$ is a function on $[0,1]^m$ and the bundles have values $V(x)$ and $V(\one-x)$. The
+splitting is \emph{$\delta$-approximate} if $|V_i(x)-V_i(\one-x)|\le\delta V_i(\one)$ for every agent, and item
+$j$ is cut if $0<x_j<1$.
+
+Goldberg et al.\ call a utility \emph{symmetric-threshold} if $V_i(x)=\sum_jw_{ij}f_{ij}(x_j)$, where $w_{ij}\ge0$
+and, for a cap $c_{ij}\in[0,1/2)$, $f_{ij}(y)=0$ for $y\le c_{ij}$, $f_{ij}(y)=(y-c_{ij})/(1-2c_{ij})$ between the
+caps, and $f_{ij}(y)=1$ for $y\ge1-c_{ij}$~\cite[Section~3]{GHIMS}. Their Theorem~4 states that there is a
+constant $\varepsilon_0>0$ such that finding an $\varepsilon_0$-approximate consensus halving with at most $n$ cuts
+for $n$ agents is PPAD-hard for symmetric-threshold utilities. In the instances built in its proof every term has
+cap $0$ or cap $1/3$: the output item of each gate gadget has cap $0$, and every input item, including the special
+item used by the constant gate, enters through the ``standard input'' term of value $1/3$ and cap
+$1/3$~\cite[Sections~3.2--3.4]{GHIMS}. We use only this.
+
+\begin{theorem}\label{thm:splc}
+There is an absolute constant $\delta>0$ such that it is PPAD-hard to find a $\delta$-approximate consensus
+halving with at most $N$ cut items for $N$ agents, even when every agent's utility has the form
+$V_i(x)=\sum_js_{ij}\min(x_j,b_{ij})$ with rational $s_{ij}\ge0$ and $b_{ij}\in\{1/3,2/3,1\}$.
+\end{theorem}
+
+Each term $s\min(y,b)$ is concave, nondecreasing and piecewise linear with at most one breakpoint, so these
+utilities are SPLC.
+
+\begin{proof}
+Start from an instance of~\cite[Theorem~4]{GHIMS} of the kind described above, with $n$ agents and $m$ items, and
+let $U_i$ be the utility of agent $i$ and $W_i=U_i(\one)>0$. A term of weight $w$ and cap $c\in\{0,1/3\}$ satisfies
+\begin{equation}\label{eq:split}
+w f_c(y)=\frac{w}{1-2c}\min(y,1-c)-\frac{w}{1-2c}\min(y,c),
+\end{equation}
+as one checks on $[0,c]$, $[c,1-c]$ and $[1-c,1]$. For $c=0$ the second term vanishes. Collecting the first terms
+of~\eqref{eq:split} into $P_i$ and the second ones into $B_i$, we get $U_i=P_i-B_i$, where $P_i$ and $B_i$ are sums
+of terms $s\min(y,b)$ with $b\in\{1/3,2/3,1\}$. Let $b_i=B_i(\one)$. Each subtracted term contributes
+$wc/(1-2c)=w$ at $y=1$ when $c=1/3$, so $b_i\le W_i$ and $P_i(\one)=W_i+b_i$.
+
+Add one new item $z_i$ for each source agent $i$, and replace agent $i$ by two agents with utilities
+\[
+V_i^+(x,z)=P_i(x)+2W_iz_i,\qquad V_i^-(x,z)=B_i(x)+2W_iz_i .
+\]
+The new instance has $N=2n$ agents and $m+n$ items, and its utilities have the stated form. Let
+$\delta=\min(1/8,\varepsilon_0/7)$. For a function $G$ write $\Delta G=G(x,z)-G(\one-x,\one-z)$.
+
+Let $(x,z)$ be a $\delta$-approximate consensus halving of the new instance with at most $2n$ cut items. If
+$z_i\in\{0,1\}$ for some $i$, then $|\Delta(2W_iz_i)|=2W_i$ while $|\Delta B_i|\le b_i\le W_i$, so
+$|\Delta V_i^-|\ge W_i$. On the other hand $\delta V_i^-(\one,\one)=\delta(b_i+2W_i)\le3\delta W_i<W_i$. Hence every
+$z_i$ is cut, and at most $n$ of the original items are cut. Since $\Delta U_i=\Delta V_i^+-\Delta V_i^-$,
+\[
+|\Delta U_i|\le\delta\bigl(V_i^+(\one,\one)+V_i^-(\one,\one)\bigr)=\delta(5W_i+2b_i)\le7\delta W_i\le\varepsilon_0W_i .
+\]
+So $x$ is an $\varepsilon_0$-approximate consensus halving of the source instance with at most $n$ cut items. The
+new instance is computed in polynomial time, which gives the reduction.
+\end{proof}
+
+\begin{remark}
+The new instance has exact solutions with $2n$ cut items. Given an exact solution $x$ of the source instance with
+at most $n$ cut items, put $2z_i-1=-\Delta B_i/(2W_i)$. Then $z_i\in[1/4,3/4]$, $\Delta V_i^-=0$ and
+$\Delta V_i^+=\Delta U_i=0$. Without the private items one would subtract the equations of two agents and lose
+control of the cut budget.
+\end{remark}
+
+\section{Linear utilities: cut counts for generic and random values}\label{sec:linear}
+
+In this section the utilities are linear with value matrix $A=(a_{ij})\in\R^{n\times m}_{\ge0}$ and fixed ratios
+$\alpha_1,\dots,\alpha_k>0$, $k\ge2$. Let $r=\min(n,m)$ and let $H=\{v\in\R^k:\sum_tv_t=0\}$. For $u\in\R^n$ and
+$v\in\R^k$ we write $u\otimes v$ for the $n\times k$ matrix whose column $t$ is $v_tu$. The consensus equations
+read
+\begin{equation}\label{eq:cons}
+\sum_ja_j\otimes x_{j\cdot}=\Bigl(\sum_ja_j\Bigr)\otimes\alpha .
+\end{equation}
+
+\begin{theorem}\label{thm:generic}
+There is a nonzero polynomial $Q$ in the entries of $A$, depending on $n,m,k$ and $\alpha$, such that whenever
+$Q(A)\ne0$:
+\begin{enumerate}
+\item every consensus $k$-splitting $x$ has $c(x)\ge r(k-1)$ and $s(x)\ge r$;
+\item every vertex of the polytope of consensus $k$-splittings has $c(x)=r(k-1)$.
+\end{enumerate}
+Consequently, if the entries of $A$ are independent with atomless distributions, or have a jointly absolutely
+continuous distribution, then almost surely the minimum number of cuts in a consensus $k$-splitting is exactly
+$r(k-1)$ and every consensus $k$-splitting cuts at least $r$ items.
+\end{theorem}
+
+\begin{proof}
+Fix a support pattern $S=(S_1,\dots,S_m)$, where $\emptyset\ne S_j\subseteq[k]$ is the set of bundles allowed to
+receive item $j$, and choose $b_j\in S_j$. Put
+\[
+W_S(A)=\operatorname{span}\{a_j\otimes(e_t-e_{b_j}):\ j\in[m],\ t\in S_j\setminus\{b_j\}\},\qquad
+B_S(A)=\sum_ja_j\otimes(\alpha-e_{b_j}).
+\]
+The number of these generators is $c_S=\sum_j(|S_j|-1)$, which is $c(x)$ for any $x$ whose support is exactly $S$.
+Substituting $x_{j\cdot}=e_{b_j}+\sum_{t\in S_j\setminus\{b_j\}}x_{jt}(e_t-e_{b_j})$ into~\eqref{eq:cons} gives
+\begin{equation}\label{eq:BinW}
+\sum_j\sum_{t\in S_j\setminus\{b_j\}}x_{jt}\,a_j\otimes(e_t-e_{b_j})=B_S(A),
+\end{equation}
+so a consensus splitting with support in $S$ forces $B_S(A)\in W_S(A)$. All generators and $B_S(A)$ lie in
+$E_A\otimes H$, where $E_A$ is the column space of $A$, so $\dim W_S(A)\le r(k-1)$.
+
+Let $h_S$ be the maximum of $\dim W_S(A)$ over all $A$. We claim that if $h_S<r(k-1)$ there is a nonzero
+polynomial $Q_S$ with $Q_S(A)=0$ whenever $B_S(A)\in W_S(A)$. The matrices with $\dim W_S=h_S$ and rank $r$ form a
+nonempty Zariski open set, which meets the open positive orthant, so we can pick a positive matrix $U$ with columns
+$u_j$, of rank $r$ and with $\dim W_S(U)=h_S$. Let $E=E_U$, of dimension $r$. For $\sigma\in(0,\infty)^m$ let
+$A_\sigma$ have columns $\sigma_ju_j$. Then $W_S(A_\sigma)=W_S(U)$, while $B_S(A_\sigma)=\sum_j\sigma_j\,
+u_j\otimes(\alpha-e_{b_j})$ depends linearly on $\sigma$. Suppose $B_S(A_\sigma)\in W_S(U)$ for every $\sigma$.
+Varying one $\sigma_j$ at a time gives $u_j\otimes(\alpha-e_{b_j})\in W_S(U)$ for every $j$, and adding generators
+gives
+\begin{equation}\label{eq:incident}
+u_j\otimes(e_t-\alpha)\in W_S(U)\qquad\text{for all $j$ and all $t\in S_j$.}
+\end{equation}
+Fix $t$ and let $\pi_t$ take a matrix to its column $t$. A generator $u_j\otimes(e_{t'}-e_{b_j})$ has nonzero
+$\pi_t$ only if $t\in\{t',b_j\}\subseteq S_j$, so $\pi_t(W_S(U))\subseteq\operatorname{span}\{u_j:t\in S_j\}$. But
+$\pi_t(u_j\otimes(\alpha-e_{b_j}))=(\alpha_t-[b_j=t])u_j$ with a nonzero coefficient, since $0<\alpha_t<1$, so
+$\pi_t(W_S(U))$ contains every $u_j$. Hence $\operatorname{span}\{u_j:t\in S_j\}=E$, and~\eqref{eq:incident} gives
+$E\otimes(e_t-\alpha)\subseteq W_S(U)$. The vectors $e_t-\alpha$, $t\in[k]$, span $H$, so $E\otimes H\subseteq
+W_S(U)$ and $\dim W_S(U)\ge r(k-1)>h_S$, a contradiction. So some $A^*=A_\sigma$ has $B_S(A^*)\notin W_S(A^*)$ and
+$\dim W_S(A^*)=h_S$. The matrix whose columns are the vectorized generators and $B_S$ then has an
+$(h_S+1)$-minor that does not vanish at $A^*$. Let $Q_S$ be this minor. If $B_S(A)\in W_S(A)$ then that matrix has
+rank at most $h_S$, so $Q_S(A)=0$. This proves the claim.
+
+If $h_S=r(k-1)$, let $R_S$ be an $h_S$-minor of the generator matrix that is not identically zero. Let $Q$ be the
+product of a nonzero $r$-minor of $A$, of $Q_S$ over the patterns with $h_S<r(k-1)$, of $R_S$ over the patterns
+with $h_S=r(k-1)$, and of the same polynomials for the finitely many ratio vectors obtained by merging bundles
+(used below). Assume $Q(A)\ne0$ and let $x$ be a consensus splitting with support exactly $S$. Then $B_S(A)\in
+W_S(A)$, so $h_S=r(k-1)$ and $\dim W_S(A)=r(k-1)$, hence $c(x)=c_S\ge r(k-1)$.
+
+If $x$ is a vertex and $c_S>r(k-1)$, the generators are dependent: $\sum\lambda_{jt}a_j\otimes(e_t-e_{b_j})=0$
+with $\lambda\ne0$. Changing $x_{jt}$ by $\varepsilon\lambda_{jt}$ for $t\ne b_j$ and $x_{jb_j}$ by
+$-\varepsilon\sum_t\lambda_{jt}$ keeps~\eqref{eq:cons} and the item sums, and keeps the support for small
+$|\varepsilon|$, so $x$ is not a vertex. Hence every vertex has $c(x)=r(k-1)$. The polytope is nonempty (it
+contains $x_{jt}=\alpha_t$) and compact, so a vertex exists.
+
+For cut items, take any $t$ and merge the other bundles into one. A consensus $k$-splitting becomes a consensus
+$2$-splitting with ratios $(\alpha_t,1-\alpha_t)$, in which an item is cut only if it was cut before. The
+statement already proved, applied to these ratios (whose polynomials are part of $Q$), gives at least $r$ cut
+items.
+
+A nonzero polynomial vanishes with probability zero under a jointly absolutely continuous law. For independent
+atomless entries, write $Q$ as a polynomial in the last variable; outside the zero set of a nonzero coefficient,
+which has probability zero by induction on the number of variables, the last variable would have to hit one of
+finitely many roots, which has probability zero. Together with Lemma~\ref{lem:vertex} this gives the minimum.
+\end{proof}
+
+\begin{remark}
+The genericity cannot be dropped. With one agent, three equal ratios and three items of equal value, giving one
+item to each bundle makes no cut, while $r(k-1)=2$. Two equal rows lower the rank.
+\end{remark}
+
+The number of cut items does depend on the instance. For $m\le n+1$ its law is explicit.
+
+\begin{proposition}\label{prop:finite}
+Let the entries of $A$ be independent and uniform on $[0,1]$.
+\begin{enumerate}
+\item If $m\le n$, then almost surely the only consensus $k$-splitting is $x_{jt}=\alpha_t$, which cuts all $m$
+items.
+\item If $m=n+1$, let $g$ be a nonzero vector with $Ag=0$, $U=\max_jg_j$, $V=-\min_jg_j$ and
+$\bar\alpha=\max_t\alpha_t$. Almost surely $U,V>0$, and the minimum number of cut items is $n$ if
+$\bar\alpha\ge\min(U,V)/(U+V)$ and $n+1$ otherwise.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If $m\le n$, then $A$ has full column rank almost surely, and $A(x_{\cdot t}-\alpha_t\one)=0$ forces
+$x_{\cdot t}=\alpha_t\one$.
+
+Let $m=n+1$. Almost surely $A$ has rank $n$, so $\ker A$ is spanned by $g$, and since $A$ has positive entries
+and $Ag=0$, $g$ has entries of both signs. Each column of a consensus splitting satisfies
+$x_{\cdot t}-\alpha_t\one\in\ker A$, so $x_{jt}=\alpha_t+\lambda_tg_j$, and the item sums give
+$\sum_t\lambda_t=0$. Nonnegativity is equivalent to $-\alpha_t/U\le\lambda_t\le\alpha_t/V$ for all $t$, and every
+such $\lambda$ gives a splitting. Almost surely the entries of $g$ are nonzero and distinct, since each such
+coincidence is a nontrivial polynomial condition on the entries of $A$ (the entries of $g$ can be taken to be
+signed maximal minors).
+
+Only the item $j^+$ with $g_{j^+}=U$ and the item $j^-$ with $g_{j^-}=-V$ can have a zero entry. The item $j^+$
+goes entirely to bundle $s$ exactly when $\lambda_t=-\alpha_t/U$ for all $t\ne s$, and then
+$\lambda_s=(1-\alpha_s)/U$; this is admissible if and only if $(1-\alpha_s)/U\le\alpha_s/V$, that is, $\alpha_s\ge V/(U+V)$.
+Likewise $j^-$ can go whole to bundle $s$ if and only if $\alpha_s\ge U/(U+V)$. Both cannot be whole at once: for $k\ge3$
+some bundle $t$ would need $\lambda_t$ at both of its distinct bounds, and for $k=2$ this would require
+$\alpha_t=V/(U+V)$ for a fixed $t$, an event of probability zero since $U/V$ has no atoms. Hence at most one
+item is uncut, and the minimum number of cut items is $n$ exactly when $\alpha_s\ge V/(U+V)$ or $\alpha_s\ge U/(U+V)$
+for some $s$, which is the stated condition.
+\end{proof}
+
+For one agent and two items, with values $X$ and $Y$, one has $g=(Y,-X)$, and the condition reads
+$\min(X,Y)/\max(X,Y)\le\bar\alpha/(1-\bar\alpha)$. The ratio $\min(X,Y)/\max(X,Y)$ of two independent uniform
+variables is uniform on $[0,1]$, so if $\bar\alpha<1/2$ a single cut item suffices with probability
+$\bar\alpha/(1-\bar\alpha)$; for three equal ratios this probability is $1/2$, while the number of cuts is $2$ in
+either case.
+
+We now turn to many items.
+
+\begin{theorem}\label{thm:random}
+Fix $n\ge1$, $k\ge2$ and $\alpha_1,\dots,\alpha_k>0$ with $\sum_t\alpha_t=1$. Let the columns $a_1,\dots,a_m$ be
+independent and uniform in $[0,1]^n$. With probability tending to one as $m\to\infty$ there is a consensus
+$k$-splitting in which exactly $n$ items are cut, each with positive amounts in all $k$ bundles, so that it makes
+$n(k-1)$ cuts. It can be found in polynomial time. For $m\ge n$, almost surely no consensus $k$-splitting cuts
+fewer than $n$ items or makes fewer than $n(k-1)$ cuts.
+\end{theorem}
+
+\begin{proof}
+The last sentence is Theorem~\ref{thm:generic}. Write $R=n(k-1)$ and $a=\min_t\alpha_t$, and use the norm
+$\|M\|_\infty$ (maximum absolute row sum) for $n\times n$ matrices. Fix $0<\delta<\min(1/4,a/(4R))$. Choose
+closed cubes $C_1,\dots,C_n\subseteq[0,1]^n$ of positive volume, with $C_i$ near the unit vector $e_i$, so small that
+any matrix whose $i$th column lies in $C_i$ for each $i$ is within $1/4$ of the identity in $\|\cdot\|_\infty$, and
+such that the cubes $C_i$ and $(\delta/2)C_i$ are pairwise disjoint and every point of $(\delta/2)C_i$ has all
+coordinates at most $\delta$. Choose an integer $L$ with $4R/(L\delta)<a/2$. With probability tending to one,
+each $C_i$ contains at least one column and each $(\delta/2)C_i$ contains at least $L$ columns. Assume this.
+
+Reserve one \emph{anchor} column $c_i\in C_i$ for each $i$, and exactly $L$ \emph{small} columns in each
+$(\delta/2)C_i$. Call the remaining items \emph{ordinary}, and let $O$ be their set.
+
+\emph{Ordinary items.} Apply Lemma~\ref{lem:round} to $O$ with targets $\alpha_t\sum_{j\in O}a_j$ (the
+proportional splitting shows that the polytope is nonempty), with $\beta=1$. This gives a splitting of $O$ into
+whole items with errors $E_t$, $\sum_tE_t=0$, $\|E_t\|_\infty\le R$.
+
+\emph{Small items.} Let $B$ be the $n\times n$ matrix whose column $i$ is the sum of the $L$ small columns in
+$(\delta/2)C_i$. The matrix $(2/(L\delta))B$ has its $i$th column in $C_i$, since it is an average of points of the
+convex set $C_i$, so $\|(2/(L\delta))B-I\|_\infty<1/4$ and $\|B^{-1}\|_\infty\le(4/3)(2/(L\delta))<4/(L\delta)$.
+Give each small item of type $i$ the fraction $\alpha_t+(B^{-1}E_t)_i$ in bundle $t$. These fractions are positive,
+since $|(B^{-1}E_t)_i|<4R/(L\delta)<a/2$, and they sum to one over $t$. Bundle $t$ receives
+$\alpha_t\sum_{\text{small}}a_j+E_t$ from the small items. Now apply Lemma~\ref{lem:round} to the small items with
+these targets and $\beta=\delta$. This gives a splitting of the small items into whole items with errors $D_t$,
+$\sum_tD_t=0$, $\|D_t\|_\infty\le R\delta$.
+
+\emph{Anchors.} Let $A_0$ be the matrix with columns $c_1,\dots,c_n$, so $\|A_0^{-1}\|_\infty\le4/3<2$. Give anchor
+$i$ the fraction $\alpha_t+(A_0^{-1}D_t)_i$ in bundle $t$. These are positive since $2R\delta<a/2$, and they sum to
+one. Bundle $t$ now receives
+\[
+\Bigl(\alpha_t\sum_{O}a_j-E_t\Bigr)+\Bigl(\alpha_t\sum_{\text{small}}a_j+E_t-D_t\Bigr)
++\Bigl(\alpha_t\sum_{\text{anchors}}a_j+D_t\Bigr)=\alpha_t\sum_ja_j .
+\]
+Only the $n$ anchors are cut, and each has positive amounts in all $k$ bundles. Finding the anchors and small
+columns takes one pass over the input, and the rest is two vertex computations of linear programs and linear
+algebra.
+\end{proof}
+
+\begin{remark}
+The proof uses only that the cubes $C_i$ and $(\delta/2)C_i$ have positive probability and that the values are at
+most $1$, so it applies to other column distributions with these properties. Uniform values are the setting
+of~\cite[Theorem~11]{GHIMS}.
+\end{remark}
+
+\section{Nonlinear utilities}\label{sec:nonlinear}
+
+\subsection{A common transform for each item}
+Let $\varphi_1,\dots,\varphi_m:[0,1]\to[0,1]$ be continuous and nondecreasing with $\varphi_j(0)=0$ and
+$\varphi_j(1)=1$, and let agent $i$ value bundle $t$ at $\sum_ja_{ij}\varphi_j(x_{jt})$, with $a_{ij}\ge0$. The
+transform depends on the item but not on the agent. When all $b_t$ below are equal, dividing every item into $k$
+equal parts already gives an exact splitting~\cite[Section~7]{GHIMS}, with up to $m(k-1)$ cuts, and for prime $k$
+the theorem recalled in the introduction gives one with at most $(k-1)n$ cuts for any continuous utilities. The
+point of Theorem~\ref{thm:common} is unequal ratios, every $k$, and the bound $(k-1)q$.
+
+\begin{theorem}\label{thm:common}
+For all $b_1,\dots,b_k>0$ with $\sum_tb_t=1$ there is a splitting $x$ with
+\[
+\sum_ja_{ij}\varphi_j(x_{jt})=b_t\sum_{s}\sum_ja_{ij}\varphi_j(x_{js})\qquad\text{for all $i$ and $t$,}
+\]
+with at most $(k-1)q$ cuts, where $q=\operatorname{rank}(A)$. The bound $(k-1)q$ cannot be improved in general.
+\end{theorem}
+
+\begin{corollary}\label{cor:ces}
+Let agent $i$ have the CES utility $u_i(y)=(\sum_ja_{ij}y_j^\rho)^{1/\rho}$ with a common exponent $\rho>0$. For all
+ratios $\alpha$ there is a consensus $k$-splitting with ratios $\alpha$ in the sense of~\cite[Definition~5]{GHIMS}
+with at most $(k-1)\operatorname{rank}(A)$ cuts.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:common} with $\varphi_j(y)=y^\rho$ and $b_t=\alpha_t^\rho/\sum_s\alpha_s^\rho$. Then
+$u_i(M_t)^\rho$ is proportional to $\alpha_t^\rho$, so $u_i(M_t)/\alpha_t$ does not depend on $t$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:common}]
+First assume each $\varphi_j$ is strictly increasing, with inverse $\gamma_j$. For $h\in(0,\infty)^m$ let
+$\Pi(h)$ be the set of $w\in\R^{m\times k}_{\ge0}$ with
+\[
+\sum_tw_{jt}=h_j\quad(j\in[m]),\qquad Aw_{\cdot t}=b_tAh\quad(t\in[k]).
+\]
+It contains $w_{jt}=h_jb_t$, whose entries are all positive. The equality matrix $\mathcal M$ does not depend on
+$h$ and, as in Lemma~\ref{lem:vertex}, has rank at most $m+(k-1)q$; hence each vertex of $\Pi(h)$ has at most
+$m+(k-1)q$ positive entries. The directions of edges of the polytopes $\Pi(h)$ are circuits of $\mathcal M$, a
+finite set up to scaling that does not depend on $h$. Choose $c\in\R^{m\times k}$ with $\langle c,d\rangle\neq0$
+for all circuits $d$. Then the maximum of $\langle c,w\rangle$ over $\Pi(h)$ is attained at a unique point $w(h)$,
+which is a vertex, since an optimal face of positive dimension would contain an edge.
+
+The map $h\mapsto w(h)$ is continuous on $(0,\infty)^m$. Let $h'\to h$ and let $\bar w$ be a limit point of
+$w(h')$; it lies in $\Pi(h)$ because the equations are continuous in $h$. Let $v\in\Pi(h)$ and $0<\theta<1$. The
+point $v_\theta=(1-\theta)v+\theta\,(h_jb_t)$ has positive entries, and $v_\theta+((h'_j-h_j)b_t)\in\Pi(h')$ for
+$h'$ close to $h$. Comparing with the optimum at $h'$ and letting $h'\to h$ and then $\theta\to0$ gives
+$\langle c,\bar w\rangle\ge\langle c,v\rangle$. So $\bar w=w(h)$. Since $0\le w(h')\le\max_jh'_j$, this proves
+continuity.
+
+For a probability vector $z\in\R^k$ there is a unique $\eta_j(z)>0$ with $\sum_t\gamma_j(\eta_j(z)z_t)=1$: on
+$[0,1/\max_tz_t]$ the left side increases strictly and continuously from $0$ to at least $\gamma_j(1)=1$. Some
+term at the root is at least $1/k$, so $\eta_j(z)\max_tz_t\ge\varphi_j(1/k)$, and $\eta_j(z)\le1/\max_tz_t\le k$.
+Thus $\varphi_j(1/k)\le\eta_j(z)\le k$, and $\eta_j$ is continuous by uniqueness and compactness. The map
+$F(h)_j=\eta_j(w_{j\cdot}(h)/h_j)$ is a continuous self-map of the box $\prod_j[\varphi_j(1/k),k]$, so it has a
+fixed point $h^*$ by Brouwer's theorem. Put $x_{jt}=\gamma_j(w_{jt}(h^*))$. Then $\sum_tx_{jt}=1$, and
+$\varphi_j(x_{jt})=w_{jt}(h^*)$ gives $\sum_ja_{ij}\varphi_j(x_{jt})=b_t(Ah^*)_i$ and
+$\sum_s\sum_ja_{ij}\varphi_j(x_{js})=(Ah^*)_i$. Since $\gamma_j(0)=0$, $x$ has the same support as the vertex
+$w(h^*)$, so it makes at most $(k-1)q$ cuts.
+
+In general replace $\varphi_j$ by $(1-\varepsilon)\varphi_j(y)+\varepsilon y$, which is strictly increasing, and let
+$\varepsilon\to0$ along a subsequence for which the solutions converge. The equations pass to the limit, and the set of
+splittings with at most $m+(k-1)q$ positive entries is closed.
+
+For sharpness, let $q$ agents value $q$ distinct items, agent $i$ only item $j_i$, with $\varphi_{j_i}$ strictly
+increasing. Some $x_{j_it}$ is at least $1/k$, so the right side of the equation for agent $i$ is positive, and
+hence $x_{j_it}>0$ for every $t$. Each of these $q$ items is cut into $k$ pieces.
+\end{proof}
+
+\subsection{The minimum number of cuts is not almost surely constant}
+For linear values the minimum number of cuts is almost surely constant (Theorem~\ref{thm:generic}). This fails for
+CES utilities.
+
+\begin{proposition}\label{prop:noconc}
+Let $n\ge2$, $k\ge4$, $m=2n+1$, equal ratios $\alpha_t=1/k$ and CES utilities with a common exponent $\rho>0$,
+$\rho\ne1$. There are two nonempty open sets of weight matrices in $(0,1)^{n\times m}$ such that on the first some
+consensus $k$-splitting makes at most $2n+k-3$ cuts, and on the second every consensus $k$-splitting makes at
+least $n(k-1)$ cuts and some make exactly $n(k-1)$. Since $n(k-1)-(2n+k-3)=(n-1)(k-3)>0$, under
+independent uniform weights the minimum takes at least two values with positive probability.
+\end{proposition}
+
+\begin{proof}
+By Corollary~\ref{cor:ces} with equal ratios, a consensus splitting means that $\sum_ja_{ij}x_{jt}^\rho$ does not
+depend on $t$. Scaling a row of weights does not change this, so it suffices to find open sets of positive
+matrices; a common scaling then moves them into $(0,1)^{n\times m}$.
+
+\emph{First set.} Fix $0<\tau<1$ with $\tau\neq1/2$. Give agent $i$ weight $1$ on items $2i-1$ and $2i$, weight
+$\omega=(k-2)^\rho(\tau^\rho+(1-\tau)^\rho)$ on item $m$, and weight $0$ elsewhere. Split items $2i-1$ and $2i$
+between bundles $1$ and $2$ only, with bundle-$1$ fractions $\tau$ and $1-\tau$, and split item $m$ equally among
+bundles $3,\dots,k$. For agent $i$ bundles $1$ and $2$ have value $\tau^\rho+(1-\tau)^\rho$ and the others
+$\omega(k-2)^{-\rho}$, which is the same. This makes $2n+(k-3)$ cuts. Keep item $m$ split equally among bundles
+$3,\dots,k$, so that these bundles stay tied, and regard the bundle-$1$ fractions $f_1,\dots,f_{2n}$ of the first
+$2n$ items as unknowns, with bundle $2$ receiving $1-f_j$. The $2n$ equations say that for each agent bundles $1$
+and $2$ have the value of bundle $3$. At the base point the Jacobian with respect to $f$ is block diagonal, with
+the block of agent $i$ equal to
+\[
+\begin{pmatrix}A_0&B_0\\-B_0&-A_0\end{pmatrix},\qquad A_0=\rho\tau^{\rho-1},\ B_0=\rho(1-\tau)^{\rho-1},
+\]
+of determinant $B_0^2-A_0^2\ne0$ because $\rho\ne1$ and $\tau\ne1/2$. By the implicit function theorem a solution
+with all $f_j\in(0,1)$ persists for all weight matrices in a neighbourhood, which contains positive matrices. Each
+of these splittings makes $2n+k-3$ cuts.
+
+\emph{Second set.} Let agent $i$ value only item $i$, for $i\le n$, with weight $1$. In every consensus splitting
+item $i$ has equal powered values in all bundles, so $x_{it}=1/k$. If there were matrices arbitrarily close to
+this one with consensus splittings in which some $x_{it}$, $i\le n$, vanishes, then by compactness, passing to a
+subsequence with the same index $(i,t)$, we would get a consensus splitting of the base matrix with $x_{it}=0$.
+So in a neighbourhood every consensus splitting gives all of the items $1,\dots,n$ positive amounts in all
+bundles, and makes at least $n(k-1)$ cuts. By Corollary~\ref{cor:ces} the minimum is exactly $n(k-1)$ there.
+\end{proof}
+
+For instance, for $n=2$, $k=4$, $\rho=1/2$ and $\tau=1/5$ the weight of the last item is $3\sqrt{2/5}$, each block
+has determinant $-15/16$, and the two minima are at most $5$ and exactly $6$.
+
+\subsection{The sharp error for general monotone utilities}
+Now let each agent have an arbitrary continuous nondecreasing utility $u_i:[0,1]^m\to[0,\infty)$ with
+$u_i(0)=0$, and allow any number of cuts. Given a splitting with bundles $x_{\cdot1},\dots,x_{\cdot k}$, the
+normalized shares of agent $i$ are $\sigma_{it}=u_i(x_{\cdot t})/\sum_su_i(x_{\cdot s})$; if all its bundle
+values vanish, the equations of~\cite[Definition~5]{GHIMS} hold for agent $i$ and we set its error to zero.
+Define the error of the splitting as $\max_{i,t}|\sigma_{it}-\alpha_t|$, and let
+\[
+D(\alpha)=\min_{\emptyset\ne S\subseteq[k]}\|\alpha-\Uni(S)\|_\infty,
+\]
+where $\Uni(S)$ has entries $1/|S|$ on $S$ and $0$ elsewhere.
+
+\begin{theorem}\label{thm:normalized}
+For every instance there is a splitting with error at most $D(\alpha)$. For every $\varepsilon>0$ there is an instance
+with one item and $k$ agents with continuous, strictly increasing, concave utilities in which every splitting has
+error at least $D(\alpha)-\varepsilon$. Adding copies of agents shows the same for any number $n\ge k$ of agents.
+\end{theorem}
+
+\begin{proof}
+Let $S$ attain the minimum and divide every item equally among the bundles in $S$. For each agent the bundles in
+$S$ are identical and the others are empty, so the shares are exactly $\Uni(S)$ whenever the total is positive.
+
+For the lower bound fix $0<\eta<1/2$, let $\kappa=-\log(1-\eta)$ and $\lambda=-\log\eta>\kappa$, choose
+$R>\lambda/\kappa$, and give agent $\ell\in\{0,\dots,k-1\}$ the utility $y\mapsto y^{p_\ell}$ with $p_\ell=R^{-\ell}$. Let
+$x_1,\dots,x_k$ be a splitting of the item and $z_t=x_t/\max_sx_s$. Agent $\ell$ has shares proportional to
+$z_t^{p_\ell}$. For $z_t\in(0,1)$, $z_t^{p}$ lies in $(\eta,1-\eta)$ exactly when $\kappa<p(-\log z_t)<\lambda$; since
+consecutive exponents differ by the factor $R>\lambda/\kappa$, at most one $p_\ell$ does so. For $z_t\in\{0,1\}$ no
+exponent does. At most $k-1$ coordinates are below the maximum, so some agent $\ell$ has every $w_t=z_t^{p_\ell}$ in
+$[0,\eta]\cup[1-\eta,1]$. Let $S=\{t:w_t\ge1-\eta\}$, which is nonempty, $s=|S|$ and $W=\sum_tw_t\ge1$. Then
+$|w_t-[t\in S]|\le\eta$ and $|W-s|\le k\eta$, so
+\[
+\Bigl\|\frac wW-\Uni(S)\Bigr\|_\infty\le\frac\eta W+\frac{|W-s|}{sW}\le(k+1)\eta .
+\]
+The shares of agent $\ell$ are $w/W$, so its error is at least $D(\alpha)-(k+1)\eta$.
+\end{proof}
+
+To compute $D(\alpha)$, sort $\alpha$ in decreasing order; some initial segment attains the minimum, since replacing
+an element of $S$ by a larger element outside $S$ does not increase the error. For $k=2$ and $\alpha=(a,1-a)$ with
+$a\ge1/2$ one gets $D=\min(a-1/2,1-a)$: equal division is optimal up to $a=3/4$ and giving everything to the first
+bundle beyond it. A single agent always has an exact splitting. With $g(y)=u(y\one)$, the sum
+$\sum_tg_\varepsilon^{-1}(\mu\alpha_t)$ for $g_\varepsilon(y)=g(y)+\varepsilon y$ increases continuously in $\mu$ from $0$
+past $1$; choosing $\mu$ where it equals $1$, giving bundle $t$ the fraction $g_\varepsilon^{-1}(\mu\alpha_t)$ of every
+item, and letting $\varepsilon\to0$ gives $g(y_t)=\mu\alpha_t$ for all $t$.
+
+\begin{remark}\label{rem:cuts}
+The bound of Theorem~\ref{thm:normalized} can be attained with few cuts when some set $S$ attaining $D(\alpha)$ has
+$|S|=1$ or $|S|$ prime. Place the items consecutively on a line, item $j$ on $[j-1,j]$, and let a set $T$ of the
+line give each item $j$ the fraction $|T\cap[j-1,j]|$. Each utility becomes a function of $T$ that is continuous
+in the measure of symmetric differences, so for $|S|=s$ prime there is a division of the line into $s$ parts with
+at most $(s-1)n$ cuts that all agents value equally~\cite[Theorem~5]{HMMS}. Giving these parts to the bundles in
+$S$ and nothing to the others yields shares $\Uni(S)$ for every agent whose common part value is positive, and
+error zero, by the convention above, for an agent that values every part at zero. The number of cuts of the splitting is at most the
+number of cuts of the line. For $|S|=1$ no cut is needed. In particular, for $k\le3$ the error $D(\alpha)$ is
+attained with at most $(k-1)n$ cuts for every $\alpha$.
+\end{remark}
+
+\section{Open questions}
+Theorem~\ref{thm:normalized} allows any number of cuts. When every set attaining $D(\alpha)$ has composite size,
+so that Remark~\ref{rem:cuts} does not apply, we do not know whether the error $D(\alpha)$ can be guaranteed with
+at most $(k-1)n$ cuts, or with any budget that does not grow with the number of items. Proposition~\ref{prop:finite} gives the law of the minimum number of cut items only for
+$m\le n+1$. For uniform values and fixed $n$, Theorems~\ref{thm:generic} and~\ref{thm:random} show that the
+minimum is $n$ with probability tending to one as $m\to\infty$, but its exact law for finite $m>n+1$ is not
+known. Finally, Theorem~\ref{thm:common} is proved with Brouwer's
+theorem, and we do not know the complexity of finding, or approximating, the splitting it provides.
+
+\section*{Code and data availability}
+No proof depends on a computation, and no data were used. The source of this paper is in the repository
+\url{https://github.com/yspennstate/consensus-splitting-sets-of-items}.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents,
+Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain
+framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and
+methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain
+and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the
+Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+In November 2026 Codex agents (OpenAI), connected to Math Brain~\cite{MathBrainRepo}, worked on the
+questions of~\cite[Section~7]{GHIMS} and proposed the following results with proofs: the reduction of
+Theorem~\ref{thm:splc}, the arguments of Theorems~\ref{thm:generic} and~\ref{thm:random} and of
+Proposition~\ref{prop:finite}, the Brouwer argument of Theorem~\ref{thm:common}, the examples of
+Proposition~\ref{prop:noconc} and Theorem~\ref{thm:normalized}, and Python checks of small cases. Claude
+Opus~5.5 agents (Anthropic), working in Claude Code, checked each proof line by line against the published version
+of~\cite{GHIMS}, reran the Python checks, and wrote the paper. No proof depends on a computation. The author chose the
+questions and directed the work. Each proposed proof was treated as unverified until that check was done, the
+hypotheses of the cited theorems of~\cite{GHIMS} and~\cite{BBS} were checked against the source texts, and the
+Claude agents recomputed the numbers in the examples by hand. The author is responsible for every mathematical claim in the paper, for any remaining error, and for decisions
+concerning its dissemination.
+
+The questions, the symmetric-threshold reduction used in Section~\ref{sec:splc}, the algorithm with
+$(k-1)\min(n,m)$ cuts and the case $k=2$ of the lower bound in Theorem~\ref{thm:generic} are due to Goldberg,
+Hollender, Igarashi, Manurangsi and Suksompong~\cite{GHIMS}; the worst-case bound for shared objects is also
+in~\cite{BBS}. The consensus division of a line used in Remark~\ref{rem:cuts} is due to Simmons and Su and to
+Filos-Ratsikas, Hollender, Sotiraki and Zampetakis, as stated in~\cite[Theorem~5]{HMMS}. The remaining results are
+proved here.
+
+\begin{thebibliography}{99}
+\bibitem{GHIMS} P.~W.~Goldberg, A.~Hollender, A.~Igarashi, P.~Manurangsi and W.~Suksompong, \emph{Consensus halving
+for sets of items}, Math. Oper. Res. \textbf{47} (2022), no.~4, 3357--3379,
+\url{https://doi.org/10.1287/moor.2021.1249}; preprint \arxiv{2007.06754}.
+\bibitem{BBS} I.~Bliznets, S.~Bismuth and E.~Segal-Halevi, \emph{Fair division with bounded sharing: binary and
+non-degenerate valuations}, preprint, version~3 (2025), \arxiv{1912.00459v3}.
+\bibitem{FRG} A.~Filos-Ratsikas and P.~W.~Goldberg, \emph{Consensus halving is PPA-complete}, preprint (2017),
+\arxiv{1711.04503}.
+\bibitem{GL} P.~W.~Goldberg and J.~Li, \emph{Consensus division in an arbitrary ratio}, preprint, version~3 (2022),
+\arxiv{2202.06949v3}.
+\bibitem{SSH} F.~Sandomirskiy and E.~Segal-Halevi, \emph{Efficient fair division with minimal sharing}, preprint,
+version~3 (2022), \arxiv{1908.01669v3}.
+\bibitem{HMMS} A.~Hollender, P.~Manurangsi, R.~Meka and W.~Suksompong, \emph{Discrepancy beyond additive functions
+with applications to fair division}, preprint, version~2 (2025), \arxiv{2509.09252v2}.
+\bibitem{DLTF} M.~Dupr\'e la Tour and K.~Fujii, \emph{Discrepancy and fair division for non-additive valuations},
+preprint (2025), \arxiv{2509.16802}.
+\bibitem{DLTI} M.~Dupr\'e la Tour and A.~Igarashi, \emph{From cake-cutting and necklace-splitting to fair division
+of indivisible items}, preprint (2026), \arxiv{2608.04340}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}
