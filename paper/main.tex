@@ -213,7 +213,9 @@ let $U_i$ be the utility of agent $i$ and $W_i=U_i(\one)>0$. A term of weight $w
 \begin{equation}\label{eq:split}
 w f_c(y)=\frac{w}{1-2c}\min(y,1-c)-\frac{w}{1-2c}\min(y,c),
 \end{equation}
-as one checks on $[0,c]$, $[c,1-c]$ and $[1-c,1]$. For $c=0$ the second term vanishes. Collecting the first terms
+where $f_c$ is the threshold function with cap $c$. Indeed, divided by $w/(1-2c)$, the right side is $y-y=0$ on
+$[0,c]$, $y-c$ on $[c,1-c]$ and $(1-c)-c=1-2c$ on $[1-c,1]$, which are $(1-2c)f_c(y)$ on the three pieces. For
+$c=0$ the second term vanishes. Collecting the first terms
 of~\eqref{eq:split} into $P_i$ and the second ones into $B_i$, we get $U_i=P_i-B_i$, where $P_i$ and $B_i$ are sums
 of terms $s\min(y,b)$ with $b\in\{1/3,2/3,1\}$. Let $b_i=B_i(\one)$. Each subtracted term contributes
 $wc/(1-2c)=w$ at $y=1$ when $c=1/3$, so $b_i\le W_i$ and $P_i(\one)=W_i+b_i$.
@@ -641,6 +643,33 @@ Hollender, Igarashi, Manurangsi and Suksompong~\cite{GHIMS}; the worst-case boun
 in~\cite{BBS}. The consensus division of a line used in Remark~\ref{rem:cuts} is due to Simmons and Su and to
 Filos-Ratsikas, Hollender, Sotiraki and Zampetakis, as stated in~\cite[Theorem~5]{HMMS}. The remaining results are
 proved here.
+
+\section*{Table of symbols}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.2\textwidth}p{0.72\textwidth}@{}}
+$M=[m]$, $m$ & the set of divisible items and their number \\
+$n$, $i$ & the number of agents; an agent \\
+$k$, $t$ & the number of bundles; a bundle \\
+$x=(x_{jt})$ & a splitting: the fraction of item $j$ in bundle $t$, with $\sum_t x_{jt}=1$ \\
+$\alpha=(\alpha_t)$ & the target ratios, $\alpha_t>0$, $\sum_t\alpha_t=1$ \\
+$a_{ij}$, $A$ & the value of item $j$ to agent $i$ under linear utilities; the $n\times m$ value matrix \\
+$u_i$, $V_i$ & the utility of agent $i$ (written $V_i$ in Section~\ref{sec:splc}) \\
+$h_j$ & the number of bundles in which item $j$ has a positive amount \\
+$c(x)$ & the number of cuts of $x$, $\sum_j(h_j-1)$ \\
+$s(x)$ & the number of cut items of $x$, $|\{j:h_j\ge2\}|$ \\
+$r$ & $\min(n,m)$ \\
+$s_{ij}$, $b_{ij}$ & the slope and the cap of a capped-linear term $s_{ij}\min(x_j,b_{ij})$ \\
+$\delta$ & the approximation constant in Theorem~\ref{thm:splc} \\
+$\varphi_j$ & the transform of item $j$ shared by all agents (Section~\ref{sec:nonlinear}) \\
+$q$ & the rank of the value matrix \\
+$\rho$ & the common exponent of CES utilities \\
+$\sigma_{it}$ & the normalized share $u_i(x_{\cdot t})/\sum_su_i(x_{\cdot s})$ of agent $i$ for bundle $t$ \\
+$\Uni(S)$ & the uniform distribution on a nonempty set $S\subseteq[k]$ of bundles \\
+$D(\alpha)$ & $\min_{\emptyset\ne S\subseteq[k]}\|\alpha-\Uni(S)\|_\infty$, the sharp error of Theorem~\ref{thm:normalized} \\
+$\one$ & the all-ones vector \\
+\end{tabular}
+\end{center}
 
 \begin{thebibliography}{99}
 \bibitem{GHIMS} P.~W.~Goldberg, A.~Hollender, A.~Igarashi, P.~Manurangsi and W.~Suksompong, \emph{Consensus halving
