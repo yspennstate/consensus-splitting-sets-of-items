@@ -140,7 +140,8 @@ study generic instances, and for consensus allocations they have neither a gener
 nor a generic hardness result. For equal ratios and $m\ge n$, Theorem~\ref{thm:generic} shows that for generic
 values a $k$-consensus partition with $s$ sharings exists if and only if $s\ge n(k-1)$.
 
-Filos-Ratsikas and Goldberg~\cite{FRG} proved that consensus halving on a line is PPA-complete, and Goldberg and
+Filos-Ratsikas and Goldberg~\cite{FRG} proved that consensus halving on a line is PPA-complete (PPA is the class of total search problems whose solutions are
+guaranteed by a parity argument), and Goldberg and
 Li~\cite{GL} study consensus division of a segment in an arbitrary ratio. Sandomirskiy and Segal-Halevi~\cite{SSH}
 show that for generic instances a fair and fractionally Pareto-optimal division with the fewest shared objects
 can be found in polynomial time when the number of agents is fixed. For valuations that need not be additive, Hollender, Manurangsi, Meka and
@@ -285,8 +286,8 @@ $E_A\otimes H$, where $E_A$ is the column space of $A$, so $\dim W_S(A)\le r(k-1
 Let $h_S$ be the maximum of $\dim W_S(A)$ over all $A$. We claim that if $h_S<r(k-1)$ there is a nonzero
 polynomial $Q_S$ with $Q_S(A)=0$ whenever $B_S(A)\in W_S(A)$. The matrices with $\dim W_S=h_S$ and rank $r$ form a
 nonempty Zariski open set, which meets the open positive orthant, so we can pick a positive matrix $U$ with columns
-$u_j$, of rank $r$ and with $\dim W_S(U)=h_S$. Let $E=E_U$, of dimension $r$. For $\sigma\in(0,\infty)^m$ let
-$A_\sigma$ have columns $\sigma_ju_j$. Then $W_S(A_\sigma)=W_S(U)$, while $B_S(A_\sigma)=\sum_j\sigma_j\,
+$u_j$, of rank $r$ and with $\dim W_S(U)=h_S$. Let $E=E_U$, of dimension $r$. For a scaling vector $\sigma\in(0,\infty)^m$ (unrelated to the shares
+$\sigma_{it}$ of Section~\ref{sec:nonlinear}) let $A_\sigma$ have columns $\sigma_ju_j$. Then $W_S(A_\sigma)=W_S(U)$, while $B_S(A_\sigma)=\sum_j\sigma_j\,
 u_j\otimes(\alpha-e_{b_j})$ depends linearly on $\sigma$. Suppose $B_S(A_\sigma)\in W_S(U)$ for every $\sigma$.
 Varying one $\sigma_j$ at a time gives $u_j\otimes(\alpha-e_{b_j})\in W_S(U)$ for every $j$, and adding generators
 gives
@@ -455,7 +456,8 @@ $u_i(M_t)^\rho$ is proportional to $\alpha_t^\rho$, so $u_i(M_t)/\alpha_t$ does 
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:common}]
-First assume each $\varphi_j$ is strictly increasing, with inverse $\gamma_j$. For $h\in(0,\infty)^m$ let
+First assume each $\varphi_j$ is strictly increasing, with inverse $\gamma_j$. For a vector $h\in(0,\infty)^m$
+(in this proof $h_j$ is a positive real number, not the count of bundles of Section~1) let
 $\Pi(h)$ be the set of $w\in\R^{m\times k}_{\ge0}$ with
 \[
 \sum_tw_{jt}=h_j\quad(j\in[m]),\qquad Aw_{\cdot t}=b_tAh\quad(t\in[k]).
@@ -668,6 +670,9 @@ $\sigma_{it}$ & the normalized share $u_i(x_{\cdot t})/\sum_su_i(x_{\cdot s})$ o
 $\Uni(S)$ & the uniform distribution on a nonempty set $S\subseteq[k]$ of bundles \\
 $D(\alpha)$ & $\min_{\emptyset\ne S\subseteq[k]}\|\alpha-\Uni(S)\|_\infty$, the sharp error of Theorem~\ref{thm:normalized} \\
 $\one$ & the all-ones vector \\
+$b_t$ & the target weights in Theorem~\ref{thm:common} \\
+$S$, $h_S$, $c_S$ & in the proof of Theorem~\ref{thm:generic}: a support pattern, the largest dimension of
+$W_S$, and the number of generators; there $b_j\in S_j$ is a chosen bundle \\
 \end{tabular}
 \end{center}
 
