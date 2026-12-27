@@ -1,5 +1,7 @@
 # Four questions on consensus splitting of sets of items
 
+[Paper (PDF)](paper/main.pdf)
+
 Yitzchak Shmalo, December 2026.
 
 Zenodo: https://doi.org/10.5281/zenodo.24793474
